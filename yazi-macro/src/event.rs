@@ -3,6 +3,9 @@ macro_rules! emit {
 	(Quit($opt:expr)) => {
 		yazi_shared::event::Event::Quit($opt).emit();
 	};
+	(Suspend($opt:expr)) => {
+		yazi_shared::event::Event::Suspend($opt).emit();
+	};
 	(Call($cmd:expr)) => {
 		yazi_shared::event::Event::Call(yazi_shared::event::CmdCow::from($cmd)).emit();
 	};

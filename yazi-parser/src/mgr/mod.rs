@@ -19,6 +19,7 @@ yazi_macro::mod_flat!(
 	paste
 	peek
 	quit
+  suspend
 	remove
 	rename
 	reveal

@@ -6,6 +6,7 @@ yazi_macro::mod_flat!(
 	notify
 	plugin
 	quit
+  suspend
 	reflow
 	render
 	resize

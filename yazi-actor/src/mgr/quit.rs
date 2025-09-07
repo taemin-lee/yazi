@@ -29,7 +29,14 @@ impl Actor for Quit {
 		};
 
 		if left == 0 {
-			succ!(emit!(Quit(event)));
+			emit!(Quit(event));
+		  if !yazi_shared::session_leader() {
+		  	unsafe {
+          let ppid = libc::getppid();
+          libc::kill(ppid, 31);
+		  	}
+		  }
+      succ!();
 		}
 
 		tokio::spawn(async move {
@@ -58,6 +65,12 @@ impl Actor for Quit {
 				emit!(Quit(event));
 			}
 		});
+		if !yazi_shared::session_leader() {
+			unsafe {
+        let ppid = libc::getppid();
+        libc::kill(ppid, 31);
+			}
+		}
 		succ!();
 	}
 

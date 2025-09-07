@@ -19,10 +19,18 @@ pub enum Event {
 	Resize,
 	Paste(String),
 	Quit(EventQuit),
+	Suspend(EventSuspend),
 }
 
 #[derive(Debug, Default)]
 pub struct EventQuit {
+	pub code:        i32,
+	pub no_cwd_file: bool,
+	pub selected:    Option<OsString>,
+}
+
+#[derive(Debug, Default)]
+pub struct EventSuspend {
 	pub code:        i32,
 	pub no_cwd_file: bool,
 	pub selected:    Option<OsString>,

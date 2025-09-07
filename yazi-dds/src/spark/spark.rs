@@ -53,7 +53,7 @@ pub enum Spark<'a> {
 	Shell(yazi_parser::mgr::ShellOpt),
 	Sort(yazi_parser::mgr::SortOpt),
 	Spot(yazi_parser::mgr::SpotOpt),
-	Suspend(yazi_parser::VoidOpt),
+	Suspend(yazi_parser::mgr::SuspendOpt),
 	TabClose(yazi_parser::mgr::TabCloseOpt),
 	TabCreate(yazi_parser::mgr::TabCreateOpt),
 	TabSwap(yazi_parser::ArrowOpt),
@@ -254,7 +254,7 @@ try_from_spark!(
 	mgr:leave,
 	mgr:refresh,
 	mgr:search_stop,
-	mgr:suspend,
+	//mgr:suspend,
 	mgr:unyank,
 	mgr:watch
 );
@@ -296,6 +296,7 @@ try_from_spark!(mgr::OpenWithOpt, mgr:open_with);
 try_from_spark!(mgr::PasteOpt, mgr:paste);
 try_from_spark!(mgr::PeekOpt, mgr:peek);
 try_from_spark!(mgr::QuitOpt, mgr:quit);
+try_from_spark!(mgr::SuspendOpt, mgr:suspend);
 try_from_spark!(mgr::RemoveOpt, mgr:remove, mgr:remove_do);
 try_from_spark!(mgr::RenameOpt, mgr:rename);
 try_from_spark!(mgr::RevealOpt, mgr:reveal);

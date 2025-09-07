@@ -29,6 +29,7 @@ impl<'a> Dispatcher<'a> {
 			Event::Resize => act!(resize, self.app),
 			Event::Paste(str) => self.dispatch_paste(str),
 			Event::Quit(opt) => act!(quit, self.app, opt),
+			Event::Suspend(opt) => act!(suspend, self.app, opt),
 		};
 		Ok(())
 	}
